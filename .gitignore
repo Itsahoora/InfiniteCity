@@ -1,0 +1,25 @@
+# Godot generated
+.godot/
+*.import
+export/
+bin/
+obj/
+*.tmp
+
+# IDE / editor
+.vs/
+.idea/
+*.user
+*.suo
+*.csproj.user
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Build / test output
+*.pdb
+*.log
+TestResults/
+coverage/
