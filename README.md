@@ -1,310 +1,617 @@
-# INFINITE CITY
+ <div align="center">
 
-[![Build & Release Windows .exe](https://github.com/Itsahoora/InfiniteCity/actions/workflows/build-release.yml/badge.svg)](https://github.com/Itsahoora/InfiniteCity/actions/workflows/build-release.yml)
+# 🌌 INFINITE CITY
 
-A procedurally generated, effectively infinite, explorable 3D city for Windows.
-Built with **Godot 4.8 (.NET)**, **C# / .NET 10**, and **Forward+ (Vulkan)**.
-Every piece of the world — roads, districts, buildings, bridges, props, sky — is
-generated mathematically from a world seed at runtime. The project contains
-**no external assets**: all meshes, materials and textures are code- and
-shader-generated.
+### `INFINITE CITY // PROCEDURAL URBAN SIMULATION`
+
+**A city without boundaries. A world built by algorithms.**
+
+A procedural 3D urban environment powered by Godot Engine and C# — featuring dynamic districts, streamed world chunks, autonomous traffic, atmospheric systems, and a living day-and-night cycle.
+
+<br/>
+
+[![Godot](https://img.shields.io/badge/GODOT-4.8%20.NET-478CBF?style=for-the-badge&logo=godot-engine&logoColor=white)](https://godotengine.org/)
+[![CSharp](https://img.shields.io/badge/C%23-12-68217A?style=for-the-badge&logo=csharp&logoColor=white)](https://learn.microsoft.com/en-us/dotnet/csharp/)
+[![.NET](https://img.shields.io/badge/.NET-10-512BD4?style=for-the-badge&logo=dotnet&logoColor=white)](https://dotnet.microsoft.com/)
+[![Platform](https://img.shields.io/badge/PLATFORM-WINDOWS%20x64-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/Itsahoora/InfiniteCity/releases)
+
+<br/>
+
+[ 🚀 DOWNLOAD ](https://github.com/Itsahoora/InfiniteCity/releases)　[ 📡 SOURCE CODE ](https://github.com/Itsahoora/InfiniteCity)　[ 🐛 REPORT ISSUE ](https://github.com/Itsahoora/InfiniteCity/issues)
+
+<br/>
+
+<img src="https://capsule-render.vercel.app/api?type=rect&color=0:050816,50:101B38,100:182B50&height=3" width="100%" />
+
+**WORLD STATUS:** `PROCEDURAL`　 **ENGINE:** `ONLINE`　 **GENERATION:** `ACTIVE`
+
+</div>
 
 ---
 
-## 1. Project overview
+<div align="center">
 
-Infinite City generates a coherent metropolitan grid as you explore:
+## ◈ SYSTEM OVERVIEW
 
-- **Deterministic**: the same seed always produces the same world, on any chunk,
-  in any order, on any thread.
-- **Infinite**: chunk streaming (128 m chunks) with a floating-origin system
-  keeps the world walkable/flyable without precision loss.
-- **Alive**: day/night cycle, dynamic weather with wet reflective roads,
-  traffic that obeys lights, thousands of shader-driven lit windows at night.
+*An urban environment generated through interconnected simulation systems.*
 
-## 2. Features
+</div>
 
-**World generation**
-- Warped-grid road network: irregularly spaced avenues + per-superblock
-  stochastic street subdivision with staggered T-junctions
-- Six districts (downtown, commercial, residential, industrial, park, water)
-  with gradual transitions; downtown cores repeat ~every 1.6 km
-- Building footprints: rectangular, L-, U-shapes, tower-on-podium, stepped
-  setbacks, industrial sets; per-district palettes and height fields
-- Rooftop details (stairwells, AC units, water tanks, antennas with red
-  aviation beacons), storefront ground floors, balconies
-- Sidewalks with curbs (walkable ramps), lane markings, crosswalks, stop lines
-- Street furniture: lamps (real capped point-light pool at night), trees with
-  wind sway, benches, hydrants, bus shelters, fountains, park paths
-- Parked cars, deterministic per-lane placement
-- Rivers/lakes with carved riverbeds; roads over water become bridges with
-  decks, railings and pillars — seamless across chunk borders
-- Traffic lights (poles + live state dots), emissive street lamps, 16-bit
-  per-building facade seeds
+InfiniteCity is a procedural 3D city exploration project built using **Godot Engine 4.8 .NET**, **C# 12**, and **.NET 10**.
 
-**Simulation**
-- 60 TPS fixed-step simulation: lane-based traffic (following distance,
-  traffic-light phases, bezier turn arcs), day/night (24-min cycle),
-  weather (clear/rain/auto with wetness accumulation)
+Instead of relying entirely on manually constructed levels, InfiniteCity uses procedural systems to organize and populate its environment. Its architecture is built around a chunk-based world, allowing the city to be managed in smaller sections as exploration progresses.
 
-**Rendering**
-- Shader-driven facades: window grids in local box space (never clipped at
-  corners), deterministic interior lighting, distance-faded to a stable
-  average so the night skyline glows without shimmer
-- Procedural sky: gradient, sun disc/glow, moon, stars, drifting fbm clouds
-- Rain particles, puddle + roughness changes, fog/aerial perspective, ACES
-  tonemapping, glow, SSAO, cascaded shadows
-- Three LOD levels: full detail + collision (near), reduced props (mid),
-  merged impostor chunks with baked window-glow (far ring)
+The project combines procedural generation with real-time environmental simulation to create an evolving urban environment.
 
-**Application**
-- Main menu with animated procedural background, seed entry, recent worlds
-- Non-blocking loading screen with real progress
-- Pause menu: resume, settings, teleport-to-coordinates, regenerate world,
-  world info, quit
-- Settings (persisted as JSON in `user://`): seed, view distance, presets
-  (Low/Medium/High/Ultra, overridable), MSAA/TAA/FXAA, shadows, SSAO, glow,
-  render scale, vsync, FPS cap, fullscreen, time of day, traffic density,
-  weather mode + intensity, mouse sensitivity/FOV/invert-Y/fly speed
-- F3 performance overlay: FPS/avg/1% low, frame-time graph, draw calls,
-  primitives, streaming stats, RAM/VRAM (marked `n/a` when unavailable),
-  world info, measured sim TPS
-- F12 screenshots (timestamped PNG in `user://screenshots`), F11 UI toggle,
-  F1 help
+<details>
+<summary>📊 <b>PROJECT SPECIFICATIONS</b></summary>
 
-## 3. Architecture
+| SYSTEM | SPECIFICATION |
+|:---|:---|
+| Project designation | InfiniteCity |
+| Engine | Godot 4.8 .NET |
+| Primary language | C# 12 |
+| Runtime target | .NET 10 |
+| Environment | Procedural 3D city |
+| World architecture | Chunk-based |
+| Chunk dimensions | 128 × 128 world units |
+| District system | 6 districts |
+| Export target | Windows Desktop x64 |
+| Automated verification | 20 self-test checks |
+| Build infrastructure | GitHub Actions |
 
-```
-src/
-  GameApp.cs                  root orchestrator + state machine + input
-  Core/      AppSettings.cs   persisted settings, graphics presets
-             InputActions.cs  programmatic input map registration
-  MathX/     Hash64.cs        SplitMix64 hashing (never GetHashCode())
-             Rng.cs           deterministic seeded random streams
-             MathUtil.cs
-  Gen/       WorldMaps.cs     noise fields: water, districts, density, height
-             WorldStructure.cs avenue/street/block pure-function API
-             District.cs      district parameter tables
-             ChunkGen.cs      the 13-stage pipeline (pure, thread-safe)
-             BlockGen.cs      blocks: slabs, lots, buildings, parks, furniture
-             BuildingGen.cs   footprints, box compositions, roof details
-             PropGen.cs       parked cars, traffic-light poles
-             MeshBuilder.cs   mesh accumulator (self-calibrated winding)
-             ChunkResult.cs   immutable generation results
-  Stream/    ChunkScheduler.cs priority queue, workers, cancellation, stats
-             ChunkStreamer.cs  main-thread integration, LODs, collision
-                               budget, lamp-light pool, floating origin
-  Render/    MaterialLib.cs    shared materials + global shader parameters
-             MeshFactory.cs    MeshData->ArrayMesh, MultiMesh, asset meshes
-  Sim/       DayNightCycle.cs  sun/moon, sky uniforms, fog/ambient
-             WeatherSystem.cs  rain state machine + particles + wetness
-             TrafficSystem.cs  vehicles, lights, rendering
-  Player/    PlayerController.cs walking + free flight
-  UI/        UiTheme.cs MainMenu.cs LoadingScreen.cs Hud.cs PauseMenu.cs
-             SettingsPanel.cs PerfOverlay.cs ScreenshotUtil.cs
-  Tests/     SelfTest.cs     20-check automated suite (`--selftest`)
-shaders/    12 .gdshader files (sky, building, surfaces, water, ...)
+</details>
+
+---
+
+<div align="center">
+
+# 🛰️ 01 — WORLD SYSTEMS
+
+`WORLD GENERATION // ENVIRONMENT // SIMULATION`
+
+</div>
+
+## 🏙️ Procedural Urban Generation
+
+The city is constructed through interconnected procedural generation systems.
+
+Rather than treating the environment as a collection of unrelated objects, the generation architecture organizes urban elements into a coherent world.
+
+| MODULE | DESCRIPTION |
+|:---|:---|
+| 🗺️ Urban Layout | Organizes the overall city structure |
+| 🛣️ Road Network | Defines road layouts and connectivity |
+| 🏢 Building System | Populates urban areas with buildings |
+| 🌉 Infrastructure | Supports bridges and environmental structures |
+| 🌳 Environment | Adds props and environmental details |
+| 🧭 District System | Organizes the city into six distinct districts |
+
+## 🧭 Six-District Architecture
+
+The city is organized into six distinct districts.
+
+Each district contributes to the overall urban layout and provides a foundation for environmental variation.
+
+```text
+       ┌─────────────────────────────┐
+       │       INFINITE CITY         │
+       │      URBAN WORLD CORE       │
+       └──────────────┬──────────────┘
+                      │
+           ┌──────────┴──────────┐
+           │   DISTRICT SYSTEM   │
+           └──────────┬──────────┘
+                      │
+        ┌─────┬─────┬─────┬─────┐
+        │ D01 │ D02 │ D03 │ D04 │
+        └─────┴─────┴─────┴─────┘
+                 ┌─────┬─────┐
+                 │ D05 │ D06 │
+                 └─────┴─────┘
 ```
 
-Key decisions:
+*District identifiers are illustrative; they do not imply particular district names or a fixed geographic arrangement.*
 
-- **Generation is pure C#**: `ChunkGen.Generate()` touches no SceneTree
-  objects. Workers only compute doubles/integers and fill plain arrays;
-  integration happens on the main thread inside a time budget (2.5 ms while
-  playing, 12 ms while loading).
-- **Global coordinates rule**: every feature derives from `(seed, integer grid
-  indices)`. Avenue lines are pure functions of their index; streets are pure
-  functions of `(strip, row)`; lots hash their quantized min corner. Neighbors
-  that generate in any order agree by construction.
-- **Two ownership regimes**: *surface* geometry (roads, slabs, curbs,
-  intersections) is emitted by every overlapping chunk clipped to its rect —
-  no duplication, no gaps; *point* props (buildings, lamps, trees, cars,
-  pillars) belong to the chunk containing their position.
-- **Meshes are chunk-local**: `MeshData` subtracts the chunk origin at
-  emission (in double precision), so rendered coordinates stay small and
-  floats stay precise; node placement subtracts the floating origin.
-- **One material per category, variation via MultiMesh instance data**:
-  buildings are unit-cube instances scaled per building, with facade tint in
-  `COLOR` and window parameters in `INSTANCE_CUSTOM`. Windows are computed in
-  shader, so they never cost geometry and stay consistent across distance.
+## 🚦 Dynamic Traffic
 
-## 4. Generation pipeline (per chunk)
+Traffic adds movement and activity to the generated environment.
 
-1. Chunk coords → global bounds (doubles)
-2. Terrain grid: water depth + district color sampling (bilinear)
-3. Enumerate overlapping superblocks (pure functions)
-4. Road segments + owned crossings from superblock structure
-5. Road pieces clipped against crossing rectangles
-6. Blocks from road-edge lists; sidewalk slabs + curb ramps
-7. Lots: recursive irregular subdivision
-8. Buildings: footprint composition → boxes + roof details
-9. Sidewalk/park furniture, street trees, lamps
-10. Lane markings, crosswalks, stop lines
-11. Bridges where pieces cross water (deck, railings, global-lattice pillars)
-12. Water surface grid; impostor merge for far chunks
-13. Immutable `ChunkResult` (with content hash for determinism tests)
-14. Main-thread integration within the frame budget
+The city includes a vehicle traffic system that contributes to the feeling of an active urban space.
 
-## 5. Technology stack
+## 🌗 Dynamic Time System
 
-| Component | Version |
-|---|---|
-| Engine | Godot 4.8 stable (.NET) |
-| Language | C# 12 |
-| Runtime | .NET 10 (`net10.0`) |
-| Renderer | Forward+ (Vulkan) |
-| SDK | Godot.NET.Sdk 4.8.0 |
-| Platform | Windows 10/11 x64, 1080p target |
+The world supports a changing day-and-night cycle.
 
-## 6. Requirements
+Lighting and environmental presentation change over time, giving the same city different visual conditions throughout the cycle.
 
-- **To play the export**: Windows 10/11 64-bit with a Vulkan 1.0-capable GPU
-  (NVIDIA GTX/RTX, AMD GCN+, Intel Arc/ Skylake+). No .NET install needed —
-  the runtime ships with the game.
-- **To develop**: Godot 4.8 .NET editor + .NET 10 SDK + (for exports) the
-  4.8.stable.mono export templates.
+## 🌧️ Weather & Atmosphere
 
-## 7. Installation (playing the exported build)
+Weather systems introduce environmental variation.
 
-Download the latest build from the [Releases](../../releases) page (every push
-to this repository automatically builds and publishes a new release):
+Together with the time system, they make the environment more dynamic and provide a foundation for richer atmospheric presentation.
 
-1. Unzip `InfiniteCity_Windows_x64.zip` (both the `.exe` and the
-   `data_InfiniteCity_windows_x86_64` folder must stay together).
-   The bare `InfiniteCity.exe` is also attached to each release, but it needs
-   that data folder next to it to run.
-2. Run `InfiniteCity.exe`.
-3. Type a seed (or leave empty), press **EXPLORE**.
+---
 
-Screenshots land in `%AppData%\Godot\app_userdata\Infinite City\screenshots`,
-settings in the same `Infinite City` folder.
+<div align="center">
 
-## 8. Development setup
+# ⚙️ 02 — SIMULATION CORE
 
-```
-# 1. Install .NET 10 SDK
-winget install Microsoft.DotNet.SDK.10          # Windows
-# 2. Install Godot 4.8 .NET and launch the editor on this folder
-godot --path . -e
-```
+`WORLD MANAGEMENT // CHUNK PIPELINE`
 
-## 9. Build
+</div>
 
-```
-dotnet build InfiniteCity.csproj
-```
+## 🧩 Chunk-Based World Architecture
 
-## 10. Run
+InfiniteCity divides its world into chunks measuring:
 
-```
-# from source (editor binary)
-godot --path . scenes/Main.tscn
-# automated test suite (20 checks, exit code 0 = pass)
-godot --headless --path . -- --selftest
-# runtime smoke test: boots, generates a world, plays 2400 frames, exits
-godot --headless --path . --quit-after 2400 -- --autostart
+<pre align="center">
+  ┌─────────────────────────────┐
+  │                             │
+  │        128 × 128            │
+  │        WORLD UNITS          │
+  │                             │
+  └─────────────────────────────┘
+       CHUNK DIMENSIONS
+</pre>
+
+Chunk-based organization makes large environments easier to manage.
+
+Instead of treating the entire city as one permanently active scene, the architecture allows world sections to be handled independently.
+
+### Why chunks?
+
+- 📦 More manageable world organization.
+- 🧠 Better control over active world sections.
+- 🌍 A foundation for large-scale environments.
+- 🔄 More flexible generation and unloading.
+- ⚡ Opportunities for performance optimization.
+
+### Engineering considerations
+
+| AREA | ENGINEERING CONCERN |
+|:---|:---|
+| Generation | Consistent procedural output |
+| Boundaries | Correct connections between neighboring chunks |
+| Ownership | Clear responsibility for generated objects |
+| Lifecycle | Safe creation and unloading |
+| Performance | Avoiding expensive frame-time spikes |
+| Coordinates | Handling large world positions consistently |
+
+## 🧬 Conceptual System Architecture
+
+```mermaid
+flowchart TD
+    A["🌌 INFINITE CITY"] --> B["WORLD ENGINE"]
+    A --> C["SIMULATION CORE"]
+    A --> D["PRESENTATION LAYER"]
+
+    B --> E["District Management"]
+    B --> F["Chunk Management"]
+    B --> G["Procedural Generation"]
+
+    G --> H["Road Networks"]
+    G --> I["Buildings"]
+    G --> J["Environment"]
+
+    C --> K["Traffic"]
+    C --> L["Time System"]
+    C --> M["Weather"]
+
+    D --> N["3D Rendering"]
+    D --> O["Graphics Settings"]
 ```
 
-## 11. Windows export
+*Conceptual architecture diagram, not a literal representation of every source-code dependency.*
 
+---
+
+<div align="center">
+
+# 🎮 03 — EXPLORATION INTERFACE
+
+`PLAYER INPUT // NAVIGATION`
+
+</div>
+
+| INPUT | ACTION |
+|:---|:---|
+| `W` | Move forward |
+| `S` | Move backward |
+| `A` | Move left |
+| `D` | Move right |
+| `MOUSE` | Look around |
+| `SPACE` | Jump |
+| `SHIFT` | Sprint |
+| `ESC` | Release mouse / pause interaction |
+
+<details>
+<summary>🎛️ <b>GRAPHICS & PERFORMANCE</b></summary>
+
+InfiniteCity includes configurable graphics settings and rendering-related options.
+
+Performance depends on several factors:
+
+- Active world chunk count.
+- Visible geometry.
+- Material and rendering complexity.
+- Lighting and shadow calculations.
+- Traffic simulation.
+- Weather and atmospheric effects.
+- Resource lifecycle management.
+
+**Optimization suggestions**
+
+1. Reduce graphics quality if performance is limited.
+2. Close unnecessary background applications.
+3. Keep graphics drivers updated.
+4. Test exported builds separately from editor performance.
+5. Compare performance under different graphics configurations.
+
+</details>
+
+---
+
+<div align="center">
+
+# 🖥️ 04 — DEPLOYMENT
+
+`WINDOWS DESKTOP // x64`
+
+</div>
+
+## 🚀 Get InfiniteCity
+
+The easiest way to experience InfiniteCity is through a prebuilt release.
+
+<div align="center">
+
+### 📥 DOWNLOAD CENTER
+
+**Latest available build**
+
+[![Download](https://img.shields.io/badge/GET%20INFINITECITY-DOWNLOAD%20RELEASE-5865F2?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Itsahoora/InfiniteCity/releases/latest)
+
+</div>
+
+### Installation
+
+1. Open the [Releases page](https://github.com/Itsahoora/InfiniteCity/releases).
+2. Select the latest available release.
+3. Download the Windows x64 artifact.
+4. Extract the archive if necessary.
+5. Launch the application.
+
+## 💻 System Requirements
+
+| COMPONENT | REQUIREMENT |
+|:---|:---|
+| OS | Windows |
+| Architecture | x64 |
+| Graphics | Godot-compatible 3D graphics hardware |
+| Storage | Sufficient space for application resources |
+| Runtime | Depends on export configuration |
+
+> Exact minimum and recommended hardware specifications have not yet been established.
+
+---
+
+<div align="center">
+
+# 🧪 05 — DEVELOPMENT ENVIRONMENT
+
+`SOURCE ACCESS // BUILD PIPELINE`
+
+</div>
+
+## 🛠️ Technology Stack
+
+| TECHNOLOGY | ROLE |
+|:---|:---|
+| 🔵 Godot 4.8 .NET | Game engine |
+| 🟣 C# 12 | Core application logic |
+| 🟣 .NET 10 | Runtime and build tooling |
+| ⚙️ Godot Scene System | Scene composition |
+| 🎨 Godot Rendering | Visual presentation |
+| 🛰️ GitHub Actions | CI/CD automation |
+
+## 📡 Build From Source
+
+### Prerequisites
+
+Install the following:
+
+- [Git](https://git-scm.com/)
+- [Godot Engine 4.8 .NET](https://godotengine.org/download/)
+- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0)
+
+**Important:** Use the .NET-enabled Godot editor. The standard Godot editor does not provide the required C# tooling.
+
+### 01 — Clone the repository
+
+```bash
+git clone https://github.com/Itsahoora/InfiniteCity.git
+cd InfiniteCity
 ```
-godot --headless --path . --export-release "Windows Desktop" export/windows/InfiniteCity.exe
+
+### 02 — Restore dependencies
+
+```bash
+dotnet restore
 ```
-Output: `export/windows/InfiniteCity.exe` +
-`export/windows/data_InfiniteCity_windows_x86_64/` (self-contained .NET 10
-runtime, ~184 MB total).
 
-### Automatic builds & releases (GitHub Actions)
+### 03 — Compile the project
 
-`.github/workflows/build-release.yml` runs on **every push** (and can be
-triggered manually via `workflow_dispatch`):
+```bash
+dotnet build
+```
 
-1. Installs .NET 10 SDK and Godot 4.8-stable .NET editor + export templates
-   (cached between runs).
-2. Builds the C# assembly and runs the 20-check `--selftest` suite.
-3. Exports the `Windows Desktop` preset to `InfiniteCity.exe`.
-4. Verifies the PE32+ x86-64 header, packages `InfiniteCity_Windows_x64.zip`
-   (`.exe` + required data folder), and publishes a new GitHub Release with
-   both files attached.
-   - Tagged pushes matching `v*` use the tag name; other pushes get a unique
-     `build-<run_number>` tag.
+### 04 — Open the project
 
-## 12. Controls
+Open `project.godot` using Godot 4.8 .NET.
 
-| Key | Action |
-|---|---|
-| WASD | Move |
-| Mouse | Look |
-| Space | Jump (walk) / ascend (fly) |
-| Ctrl | Crouch (walk) / descend (fly) |
-| Shift | Sprint / fly boost |
-| F | Switch walk <-> fly |
-| Mouse wheel | Flight speed |
-| Esc | Pause menu |
-| F1 | Help card |
-| F3 | Performance overlay |
-| F11 | Hide/show UI |
-| F12 | Screenshot |
+Run the main scene from the editor.
 
-## 13. Graphics presets
+### 05 — Export
 
-| | Low | Medium | High | Ultra |
-|---|---|---|---|---|
-| View distance (chunks) | 3 | 4 | 5 | 7 |
-| Shadows | Low (160 m) | Medium | High (400 m) | High |
-| MSAA | Off | 2x | 4x | 8x |
-| TAA | off | on | on | on |
-| SSAO | off | on | on | on |
-| Render scale | 70% | 85% | 100% | 100% |
-| Traffic | 20 | 40 | 50 | 80 |
+The repository includes a Windows Desktop export preset.
 
-Every control remains individually adjustable after choosing a preset
-(the preset then flips to "Custom").
+1. Open **Project → Export**.
+2. Select **Windows Desktop**.
+3. Configure the export destination.
+4. Export the project.
 
-## 14. Performance
+---
 
-Measured on the CI sandbox (2 CPU cores, no GPU — generation only):
+<div align="center">
 
-- **Chunk generation: 2.8 ms/chunk** average (single-threaded; 2 background workers)
-- **Main-thread mesh integration: 0.62 ms/chunk** (budget: 2.5 ms/frame)
-- **225 chunks generated + integrated in 0.8 s** during the world-load phase
-  (radius 5 view distance), including impostor ring
+# 🔬 06 — QUALITY ASSURANCE
 
-Frame-rate/GPU numbers were not measurable in this environment (headless
-sandbox, no GPU). The frame-budgeted integration and capped light pool are
-designed for the 144 FPS @ 1080p / RTX 3060 target; the F3 overlay reports
-the real numbers on target hardware. If frame pacing slips, lower the view
-distance first (biggest single lever), then shadows/SSAO.
+`AUTOMATED TESTING // CONTINUOUS INTEGRATION`
 
-## 15. Troubleshooting
+</div>
 
-- **"Cannot instantiate C# script"** when running from source: make sure
-  `dotnet build` succeeded and `project/assembly_name="InfiniteCity"` is
-  present in `project.godot`, then re-run.
-- **Black window / crash on old Intel iGPU**: Forward+ requires Vulkan;
-  update drivers or lower render scale to 70%.
-- **Low FPS**: preset Medium, then reduce view distance; check F3 overlay —
-  `gen avg` tells you if generation (CPU) is the limit, `draw calls` if it's
-  the GPU.
-- **Stutter when flying fast**: raise the FPS cap only if generation keeps up
-  (watch the overlay's `queued` count staying near 0).
-- **Screenshot fails**: check disk space/permissions for
-  `%AppData%\Godot\app_userdata\Infinite City\screenshots`.
+InfiniteCity uses GitHub Actions to automate verification and release builds.
 
-## 16. Known limitations
+<details>
+<summary>📋 <b>PIPELINE SPECIFICATION</b></summary>
 
-- Ground under the city is intentionally flat (rivers are carved into it) so
-  that roads, sidewalks and bridges stay perfectly continuous; no hills.
-- Traffic uses avenue lanes only (streets are prop-only); turning vehicles
-  follow a simple bezier arc; no pedestrians.
-- Rain particles are camera-following streaks; no splashes, no audio.
-- Balconies are facade shading, not geometry. Parked cars don't animate.
-- Traffic-light dots render near the player (within ~260 m) only.
-- Streaming regenerates a far chunk when it re-enters the full-detail radius
-  (a ~3 ms pop-in at the edge of the far ring, normally fog-hidden).
-- Float precision of generated meshes is exact to roughly ±500 km from the
-  origin; beyond that (only reachable via long teleport+flight), vertices can
-  wobble slightly.
-- Releases are built automatically on Ubuntu runners using the Godot 4.8 .NET
-  headless editor and Windows export templates; the resulting `.exe` is checked
-  to be a PE32+ x86-64 executable with the bundled .NET runtime.
+Workflow:
+
+`.github/workflows/build-release.yml`
+
+| EVENT | BEHAVIOR |
+|:---|:---|
+| Push | Runs the automated pipeline |
+| Manual dispatch | Allows a manually triggered run |
+| Version tag (`v*`) | Uses the pushed version tag |
+| Regular push | Generates a build identifier |
+
+The workflow includes:
+
+- 🏗️ Windows desktop export.
+- 🧪 Automated self-tests.
+- 📦 Build artifact generation.
+- 🚀 Release publishing.
+
+</details>
+
+## 🧪 Self-Test System
+
+The project includes a self-test suite containing:
+
+<pre align="center">
+       ┌────────────────────────────┐
+       │       SELF-TEST CORE       │
+       ├────────────────────────────┤
+       │                            │
+       │       20 CHECKS            │
+       │                            │
+       │   + INFORMATIONAL          │
+       │       BENCHMARK            │
+       │                            │
+       └────────────────────────────┘
+</pre>
+
+The self-test system helps validate important project behavior and identify regressions.
+
+## 📊 Build Monitoring
+
+[![GitHub Actions](https://img.shields.io/badge/GITHUB%20ACTIONS-MONITOR%20BUILDS-2088FF?style=for-the-badge&logo=github-actions&logoColor=white)](https://github.com/Itsahoora/InfiniteCity/actions)
+
+---
+
+<div align="center">
+
+# 🗂️ 07 — REPOSITORY STRUCTURE
+
+`SOURCE CODE // PROJECT ORGANIZATION`
+
+</div>
+
+The following is a simplified conceptual overview. Refer to the actual repository for the complete directory structure.
+
+```text
+InfiniteCity/
+│
+├── .github/
+│   └── workflows/
+│       └── build-release.yml
+│
+├── Assets/
+│   └── ...
+│
+├── Scenes/
+│   └── ...
+│
+├── Scripts/
+│   └── ...
+│
+├── src/
+│   └── Tests/
+│       └── SelfTest.cs
+│
+├── project.godot
+├── InfiniteCity.csproj
+├── export_presets.cfg
+└── README.md
+```
+
+### Architecture principles
+
+- 🧩 Modular systems.
+- 🔗 Explicit dependencies.
+- 🌍 Scalable world management.
+- ⚙️ Separation of simulation and presentation.
+- 🧪 Testable application logic.
+- 📦 Clear resource ownership.
+
+---
+
+<div align="center">
+
+# 🛠️ 08 — TROUBLESHOOTING
+
+`DIAGNOSTICS // SYSTEM RECOVERY`
+
+</div>
+
+<details>
+<summary>⚠️ Godot does not recognize the C# project</summary>
+
+Make sure you installed Godot 4.8 .NET rather than the standard editor.
+
+</details>
+
+<details>
+<summary>⚠️ .NET compilation fails</summary>
+
+Check the installed SDK:
+
+```bash
+dotnet --info
+dotnet restore
+dotnet build
+```
+
+Make sure you are running the commands from the repository root.
+
+</details>
+
+<details>
+<summary>⚠️ Exported application does not launch</summary>
+
+Review the export preset and verify that the required project resources were included.
+
+Check whether the exported application requires an external .NET runtime.
+
+</details>
+
+<details>
+<summary>⚠️ Performance is lower than expected</summary>
+
+Try lowering graphics settings, checking active world complexity, and comparing editor performance with an exported build.
+
+</details>
+
+<details>
+<summary>⚠️ GitHub Actions build fails</summary>
+
+Open the failed workflow run and inspect the first failing step.
+
+[Open GitHub Actions](https://github.com/Itsahoora/InfiniteCity/actions)
+
+</details>
+
+---
+
+<div align="center">
+
+# 🧭 09 — FUTURE DEVELOPMENT
+
+`ROADMAP // EXPANSION`
+
+</div>
+
+InfiniteCity is an evolving project. Its procedural architecture provides a foundation for future improvements.
+
+Potential development directions:
+
+| AREA | POSSIBLE EXPANSION |
+|:---|:---|
+| 🏙️ World generation | More varied buildings and districts |
+| 🚘 Traffic | More sophisticated traffic behavior |
+| 🌦️ Environment | Expanded weather and atmospheric effects |
+| 🌍 Streaming | Improved chunk management |
+| 🛣️ Infrastructure | More detailed urban systems |
+| 🎨 Rendering | Visual and performance improvements |
+| 🔬 Diagnostics | Expanded tests and development tools |
+| 💾 Persistence | Further world-state management capabilities |
+
+*These are possible development directions, not claims that the features are already implemented or scheduled.*
+
+---
+
+<div align="center">
+
+# 🤝 10 — CONTRIBUTING
+
+`COMMUNITY // COLLABORATION`
+
+</div>
+
+Contributions, bug reports, and ideas are welcome.
+
+### 🐛 Report an issue
+
+[Open an issue](https://github.com/Itsahoora/InfiniteCity/issues)
+
+Include:
+
+- A clear description.
+- Steps to reproduce.
+- Your operating system.
+- Project version or commit.
+- Relevant logs or screenshots.
+
+### 💡 Suggest an improvement
+
+[Start a discussion](https://github.com/Itsahoora/InfiniteCity/discussions)
+
+Explain the problem, the intended improvement, and how it could fit into the existing project.
+
+### 🔧 Submit a contribution
+
+Before opening a pull request:
+
+1. Keep changes focused.
+2. Build the project successfully.
+3. Run the available self-tests.
+4. Check for regressions.
+5. Describe your changes clearly.
+
+---
+
+<div align="center">
+
+# 📜 LICENSE
+
+See the [`LICENSE`](LICENSE) file for the applicable license and usage terms.
+
+<br/>
+
+<img src="https://capsule-render.vercel.app/api?type=rect&color=0:182B50,50:101B38,100:050816&height=3" width="100%" />
+
+## 🌌 INFINITE CITY
+
+### `THE CITY IS NOT BUILT. IT IS GENERATED.`
+
+**Procedural worlds. Dynamic systems. Infinite possibilities.**
+
+<br/>
+
+[![Repository](https://img.shields.io/badge/EXPLORE%20THE%20SOURCE-GITHUB-FFFFFF?style=for-the-badge&logo=github&logoColor=black)](https://github.com/Itsahoora/InfiniteCity)
+
+<sub>ENGINEERED WITH GODOT 4.8 .NET · POWERED BY C#</sub>
+
+</div>
