@@ -15,7 +15,7 @@ env:
   GODOT_VERSION: "4.8-stable"
   GODOT_TEMPLATE_VERSION: "4.8.stable.mono"
   GODOT_BIN: /home/runner/godot-ci
-  GODOT_EDITOR: /home/runner/godot-ci/Godot_v4.8-stable_mono_linux.x86_64
+  GODOT_EDITOR: /home/runner/godot-ci/Godot_v4.8-stable_mono_linux_x86_64/Godot_v4.8-stable_mono_linux.x86_64
   EXPORT_PRESET: "Windows Desktop"
   EXE_PATH: export/windows/InfiniteCity.exe
   ZIP_NAME: InfiniteCity_Windows_x64.zip
