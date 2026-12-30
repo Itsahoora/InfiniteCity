@@ -50,7 +50,7 @@ jobs:
           set -euo pipefail
           mkdir -p "$GODOT_BIN"
           curl -fsSL --retry 3 -o /tmp/godot-editor.zip \
-            "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}/Godot_${GODOT_VERSION}_mono_linux_x86_64.zip"
+            "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}/Godot_v${GODOT_VERSION}_mono_linux_x86_64.zip"
           unzip -qo /tmp/godot-editor.zip -d "$GODOT_BIN"
           rm -f /tmp/godot-editor.zip
           chmod +x "$GODOT_EDITOR"
@@ -62,7 +62,7 @@ jobs:
           TPL_DIR="$HOME/.local/share/godot/export_templates/${GODOT_TEMPLATE_VERSION}"
           mkdir -p "$TPL_DIR"
           curl -fsSL --retry 3 -o /tmp/godot-templates.tpz \
-            "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}/Godot_${GODOT_VERSION}_mono_export_templates.tpz"
+            "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}/Godot_v${GODOT_VERSION}_mono_export_templates.tpz"
           mkdir -p /tmp/godot-templates
           unzip -qo /tmp/godot-templates.tpz -d /tmp/godot-templates
           # The .tpz archive contains a top-level "templates/" folder.
